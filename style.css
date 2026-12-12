@@ -3,12 +3,12 @@
   --text: #18181b;
   --muted: #52525b;
   --border: #e4e4e7;
-  --accent: #2563eb;
-  --accent-soft: #eff6ff;
+  --accent: #D63F22;
+  --accent-soft: #FFF1EC;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --bg: #0b0b0e; --text: #f4f4f5; --muted: #a1a1aa; --border: #27272a; --accent: #60a5fa; --accent-soft: #111a2e; }
+  :root { --bg: #0b0b0e; --text: #f4f4f5; --muted: #a1a1aa; --border: #27272a; --accent: #FF7A5C; --accent-soft: #2A1410; }
 }
 * { box-sizing: border-box; }
 body {
