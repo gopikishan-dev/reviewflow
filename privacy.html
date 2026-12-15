@@ -41,11 +41,11 @@ from marketplaces they sell on into a CSV/JSON file for their own store's review
 <ul>
   <li>If you choose <strong>Sign in with Google</strong>, we receive your Google account email and a user ID through our
   authentication provider <strong>Supabase</strong>. We use them only to know whether your account has ReviewFlow Pro.</li>
-  <li>When you upgrade, your email and the mobile number you enter are passed to <strong>Razorpay</strong> to create your payment
-  link and receipt (Razorpay requires them). The number is also remembered in your browser so you don't retype it.</li>
-  <li>Payments are handled by Razorpay on its own payment page. We never see your card, UPI or bank details. We store the payment
-  ID, amount, currency, status and date so we can show your payment history and handle refunds.</li>
-  <li>Your collected reviews are never sent to Supabase or Razorpay.</li>
+  <li>When you upgrade, your email is passed to <strong>Dodo Payments</strong>, our reseller and Merchant of Record, to start the
+  checkout and send your receipt. Dodo collects the billing details it needs (such as your country) on its own payment form.</li>
+  <li>We never see your card, UPI or bank details. We store the payment ID, amount, currency, status and date so we can show your
+  payment history and handle refunds.</li>
+  <li>Your collected reviews are never sent to Supabase or Dodo Payments.</li>
 </ul>
 
 <h2>What it never does</h2>
@@ -62,7 +62,7 @@ from marketplaces they sell on into a CSV/JSON file for their own store's review
 </ul>
 
 <h2>Service providers</h2>
-<p>Supabase (authentication and the subscription database) and Razorpay (payments). Each processes data under its own privacy policy.</p>
+<p>Supabase (authentication and the subscription database) and Dodo Payments (payments and tax, as Merchant of Record). Each processes data under its own privacy policy.</p>
 
 <h2>Children</h2>
 <p>ReviewFlow is a business tool and is not directed at children under 13.</p>

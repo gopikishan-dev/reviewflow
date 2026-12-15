@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Thank you — ReviewFlow Pro</title>
+<meta name="robots" content="noindex" />
+<link rel="icon" href="favicon.png" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><img src="icon.png" alt="" />ReviewFlow</a>
+  <nav><a href="index.html">Home</a><a href="refund.html">Refunds</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+<h1 id="title">Thank you!</h1>
+<p class="lead" id="msg">Your payment went through. Go back to the ReviewFlow side panel: Pro unlocks there by itself within a few seconds. You can close this tab.</p>
+<p class="note">A receipt from Dodo Payments is on its way to your email. Questions? Write to <a href="mailto:work@gopikishan.co.in">work@gopikishan.co.in</a>.</p>
+</main>
+<footer>
+  © 2026 GOPI KISHAN · ReviewFlow · <a href="mailto:work@gopikishan.co.in">work@gopikishan.co.in</a>
+</footer>
+<script>
+(function () {
+  var s = (new URLSearchParams(location.search).get('status') || '').toLowerCase();
+  if (s && s !== 'succeeded' && s !== 'processing') {
+    document.getElementById('title').textContent = 'Payment not completed';
+    document.getElementById('msg').textContent = 'This payment did not go through. Open the ReviewFlow side panel and click Upgrade to try again.';
+  } else if (s === 'processing') {
+    document.getElementById('msg').textContent = 'Your payment is being confirmed. Pro unlocks in the ReviewFlow side panel as soon as it goes through. You can close this tab.';
+  }
+})();
+</script>
+</body>
+</html>

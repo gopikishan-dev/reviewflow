@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Checkout — ReviewFlow Pro</title>
+<meta name="robots" content="noindex" />
+<link rel="icon" href="favicon.png" />
+<link rel="stylesheet" href="style.css" />
+<style>
+  .checkout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 32px; align-items: start; margin-top: 8px; }
+  .plan { border: 1px solid #F0DDD5; border-radius: 14px; padding: 24px; background: #FFF8F5; }
+  .plan .price { margin: 6px 0 2px; }
+  .plan ul { margin: 16px 0 0; padding-left: 20px; }
+  .plan li { margin: 6px 0; }
+  .plan .small { color: #6B5E57; font-size: 14px; margin-top: 14px; }
+  #dodo-inline-checkout { min-height: 560px; border-radius: 14px; }
+  .status { color: #6B5E57; font-size: 15px; padding: 24px 0; }
+  .status a { font-weight: 600; }
+  .mor { color: #8A7C75; font-size: 13px; margin-top: 18px; }
+  @media (max-width: 820px) { .checkout { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><img src="icon.png" alt="" />ReviewFlow</a>
+  <nav><a href="index.html">Home</a><a href="terms.html">Terms</a><a href="refund.html">Refunds</a><a href="contact.html">Contact</a></nav>
+</header>
+<main>
+<h1>Upgrade to ReviewFlow Pro</h1>
+<div class="checkout">
+  <section class="plan">
+    <strong>ReviewFlow Pro · 1 year</strong>
+    <div class="price">$9 / year</div>
+    <div>Tax is added at checkout where it applies. In India you can pay in rupees with UPI.</div>
+    <ul>
+      <li>Every review on every product</li>
+      <li>Sign in with Google and use it on any computer</li>
+      <li>One payment. It does not renew on its own.</li>
+      <li>7-day money-back guarantee (<a href="refund.html">refund policy</a>)</li>
+    </ul>
+    <p class="small">After you pay, go back to the ReviewFlow side panel. Pro unlocks there by itself within a few seconds.</p>
+  </section>
+  <section>
+    <div id="status" class="status">Loading the secure payment form…</div>
+    <div id="dodo-inline-checkout"></div>
+    <p class="mor">Payments are processed by Dodo Payments, our online reseller and Merchant of Record, which also handles tax and payment questions.</p>
+  </section>
+</div>
+</main>
+<footer>
+  © 2026 GOPI KISHAN · ReviewFlow · <a href="mailto:work@gopikishan.co.in">work@gopikishan.co.in</a>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/dodopayments-checkout@2/dist/index.js"></script>
+<script>
+(function () {
+  var status = document.getElementById('status');
+  var checkoutUrl = '';
+  try { checkoutUrl = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+  var mode = new URLSearchParams(location.search).get('mode') === 'live' ? 'live' : 'test';
+
+  // Only Dodo's own checkout pages may be opened from here
+  var ok = false;
+  try { var u = new URL(checkoutUrl); ok = u.protocol === 'https:' && /(^|\.)dodopayments\.com$/i.test(u.hostname); } catch (e) {}
+  if (!ok) {
+    status.innerHTML = 'This checkout link is not valid any more. Open the ReviewFlow side panel and click <strong>Upgrade</strong> again.';
+    return;
+  }
+
+  var fallback = function () {
+    status.innerHTML = 'The payment form did not load here. <a href="' + checkoutUrl.replace(/"/g, '&quot;') + '">Continue to the secure payment page</a>.';
+  };
+  var sdk = window.DodoPaymentsCheckout && window.DodoPaymentsCheckout.DodoPayments;
+  if (!sdk) { fallback(); return; }
+  try {
+    sdk.Initialize({
+      mode: mode,
+      displayType: 'inline',
+      onEvent: function (event) {
+        var t = event && event.event_type;
+        if (t === 'checkout.form_ready' || t === 'checkout.opened') status.textContent = '';
+        if (t === 'checkout.link_expired') status.innerHTML = 'This checkout expired. Open the ReviewFlow side panel and click <strong>Upgrade</strong> again.';
+        if (t === 'checkout.error') fallback();
+      }
+    });
+    sdk.Checkout.open({ checkoutUrl: checkoutUrl, elementId: 'dodo-inline-checkout' });
+    setTimeout(function () { if (status.textContent.indexOf('Loading') === 0) fallback(); }, 15000);
+  } catch (e) {
+    fallback();
+  }
+})();
+</script>
+</body>
+</html>
